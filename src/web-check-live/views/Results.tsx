@@ -9,7 +9,7 @@ import Heading from 'web-check-live/components/Form/Heading';
 import Modal from 'web-check-live/components/Form/Modal';
 import Footer from 'web-check-live/components/misc/Footer';
 import Nav from 'web-check-live/components/Form/Nav';
-import type { RowProps }  from 'web-check-live/components/Form/Row';
+import type { RowProps } from 'web-check-live/components/Form/Row';
 
 import Loader from 'web-check-live/components/misc/Loader';
 import ErrorBoundary from 'web-check-live/components/misc/ErrorBoundary';
@@ -151,12 +151,12 @@ const FilterButtons = styled.div`
   }
 `;
 
-const Results = (props: { address?: string } ): JSX.Element => {
+const Results = (props: { address?: string }): JSX.Element => {
   const startTime = new Date().getTime();
 
   const address = props.address || useParams().urlToScan || '';
 
-  const [ addressType, setAddressType ] = useState<AddressType>('empt');
+  const [addressType, setAddressType] = useState<AddressType>('empt');
 
   const [loadingJobs, setLoadingJobs] = useState<LoadingJob[]>(initialJobs);
   const [modalOpen, setModalOpen] = useState(false);
@@ -177,87 +177,89 @@ const Results = (props: { address?: string } ): JSX.Element => {
 
   const updateLoadingJobs = useCallback((jobs: string | string[], newState: LoadingState, error?: string, retry?: () => void, data?: any) => {
     (typeof jobs === 'string' ? [jobs] : jobs).forEach((job: string) => {
-    const now = new Date();
-    const timeTaken = now.getTime() - startTime;
-    setLoadingJobs((prevJobs) => {
-      const newJobs = prevJobs.map((loadingJob: LoadingJob) => {
-        if (job.includes(loadingJob.name)) {
-          return { ...loadingJob, error, state: newState, timeTaken, retry };
+      const now = new Date();
+      const timeTaken = now.getTime() - startTime;
+      setLoadingJobs((prevJobs) => {
+        const newJobs = prevJobs.map((loadingJob: LoadingJob) => {
+          if (job.includes(loadingJob.name)) {
+            return { ...loadingJob, error, state: newState, timeTaken, retry };
+          }
+          return loadingJob;
+        });
+
+        const timeString = `[${now.getHours().toString().padStart(2, '0')}:`
+          + `${now.getMinutes().toString().padStart(2, '0')}:`
+          + `${now.getSeconds().toString().padStart(2, '0')}]`;
+
+
+        if (newState === 'success') {
+          console.log(
+            `%cFetch Success - ${job}%c\n\n${timeString}%c The ${job} job succeeded in ${timeTaken}ms`
+            + `\n%cRun %cwindow.webCheck['${job}']%c to inspect the raw the results`,
+            `background:${colors.success};color:${colors.background};padding: 4px 8px;font-size:16px;`,
+            `font-weight: bold; color: ${colors.success};`,
+            `color: ${colors.success};`,
+            `color: #1d8242;`, `color: #1d8242;text-decoration:underline;`, `color: #1d8242;`,
+          );
+          if (!(window as any).webCheck) (window as any).webCheck = {};
+          if (data) (window as any).webCheck[job] = data;
         }
-        return loadingJob;
+
+        if (newState === 'error') {
+          console.log(
+            `%cFetch Error - ${job}%c\n\n${timeString}%c The ${job} job failed `
+            + `after ${timeTaken}ms, with the following error:%c\n${error}`,
+            `background: ${colors.danger}; color:${colors.background}; padding: 4px 8px; font-size: 16px;`,
+            `font-weight: bold; color: ${colors.danger};`,
+            `color: ${colors.danger};`,
+            `color: ${colors.warning};`,
+          );
+        }
+
+        if (newState === 'timed-out') {
+          console.log(
+            `%cFetch Timeout - ${job}%c\n\n${timeString}%c The ${job} job timed out `
+            + `after ${timeTaken}ms, with the following error:%c\n${error}`,
+            `background: ${colors.info}; color:${colors.background}; padding: 4px 8px; font-size: 16px;`,
+            `font-weight: bold; color: ${colors.info};`,
+            `color: ${colors.info};`,
+            `color: ${colors.warning};`,
+          );
+        }
+
+        return newJobs;
       });
-
-      const timeString = `[${now.getHours().toString().padStart(2, '0')}:`
-        +`${now.getMinutes().toString().padStart(2, '0')}:`
-        + `${now.getSeconds().toString().padStart(2, '0')}]`;
-
-
-      if (newState === 'success') {
-        console.log(
-          `%cFetch Success - ${job}%c\n\n${timeString}%c The ${job} job succeeded in ${timeTaken}ms`
-          + `\n%cRun %cwindow.webCheck['${job}']%c to inspect the raw the results`,
-          `background:${colors.success};color:${colors.background};padding: 4px 8px;font-size:16px;`,
-          `font-weight: bold; color: ${colors.success};`,
-          `color: ${colors.success};`,
-          `color: #1d8242;`,`color: #1d8242;text-decoration:underline;`,`color: #1d8242;`,
-        );
-        if (!(window as any).webCheck) (window as any).webCheck = {};
-        if (data) (window as any).webCheck[job] = data;
-      }
-  
-      if (newState === 'error') {
-        console.log(
-          `%cFetch Error - ${job}%c\n\n${timeString}%c The ${job} job failed `
-          +`after ${timeTaken}ms, with the following error:%c\n${error}`,
-          `background: ${colors.danger}; color:${colors.background}; padding: 4px 8px; font-size: 16px;`,
-          `font-weight: bold; color: ${colors.danger};`,
-          `color: ${colors.danger};`,
-          `color: ${colors.warning};`,
-        );
-      }
-
-      if (newState === 'timed-out') {
-        console.log(
-          `%cFetch Timeout - ${job}%c\n\n${timeString}%c The ${job} job timed out `
-          +`after ${timeTaken}ms, with the following error:%c\n${error}`,
-          `background: ${colors.info}; color:${colors.background}; padding: 4px 8px; font-size: 16px;`,
-          `font-weight: bold; color: ${colors.info};`,
-          `color: ${colors.info};`,
-          `color: ${colors.warning};`,
-        );
-      }
-
-      return newJobs;
     });
-  });
   }, [startTime]);
 
   const parseJson = (response: Response): Promise<any> => {
     return new Promise((resolve) => {
-        response.json()
-          .then(data => resolve(data))
-          .catch(error => resolve(
-            { error: `Failed to get a valid response 😢\n`
-            + 'This is likely due the target not exposing the required data, '
-            + 'or limitations in imposed by the infrastructure this instance '
-            + 'of Web Check is running on.\n\n'
-            + `Error info:\n${error}`}
-          ));
+      response.json()
+        .then(data => resolve(data))
+        .catch(error => resolve(
+          {
+            error: `Failed to get a valid response 😢\n`
+              + 'This is likely due the target not exposing the required data, '
+              + 'or limitations in imposed by the infrastructure this instance '
+              + 'of Web Check is running on.\n\n'
+              + `Error info:\n${error}`
+          }
+        ));
     });
   };
 
   const urlTypeOnly = ['url'] as AddressType[]; // Many jobs only run with these address types
 
   const api = import.meta.env.PUBLIC_API_ENDPOINT || '/api'; // Where is the API hosted?
-  
+
   // Fetch and parse IP address for given URL
   const [ipAddress, setIpAddress] = useMotherHook({
     jobId: 'get-ip',
     updateLoadingJobs,
     addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
     fetchRequest: () => fetch(`${api}/get-ip?url=${address}`)
-    .then(res => parseJson(res))
-    .then(res => res.ip),
+      .then(res => parseJson(res))
+      .then(res => res.ip),
   });
 
   useEffect(() => {
@@ -267,7 +269,7 @@ const Results = (props: { address?: string } ): JSX.Element => {
     if (addressType === 'ipV4' && address) {
       setIpAddress(address);
     }
-  }, [address, addressType, setIpAddress]);  
+  }, [address, addressType, setIpAddress]);
 
   // Get IP address location info
   const [locationResults, updateLocationResults] = useMotherHook<ServerLocation>({
@@ -284,7 +286,7 @@ const Results = (props: { address?: string } ): JSX.Element => {
     jobId: 'ssl',
     updateLoadingJobs,
     addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
-    fetchRequest: () => fetch(`${api}/ssl?url=${address}`).then((res) => parseJson(res)),
+    fetchRequest: () => fetch(`${api}/tls?url=${address}`).then((res) => parseJson(res)),
   });
 
   // Run a manual whois lookup on the domain
@@ -318,13 +320,13 @@ const Results = (props: { address?: string } ): JSX.Element => {
     jobId: ['hosts', 'server-info'],
     updateLoadingJobs,
     addressInfo: { address: ipAddress, addressType: 'ipV4', expectedAddressTypes: ['ipV4', 'ipV6'] },
-    fetchRequest: () => fetch(`https://api.shodan.io/shodan/host/${ipAddress}?key=${keys.shodan}`)
+    fetchRequest: () => fetch(`${api}/shodan?url=${ipAddress}`)
       .then(res => parseJson(res))
       .then(res => parseShodanResults(res)),
   });
 
   // Fetch and parse cookies info
-  const [cookieResults, updateCookieResults] = useMotherHook<{cookies: Cookie[]}>({
+  const [cookieResults, updateCookieResults] = useMotherHook<{ cookies: Cookie[] }>({
     jobId: 'cookies',
     updateLoadingJobs,
     addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
@@ -477,7 +479,7 @@ const Results = (props: { address?: string } ): JSX.Element => {
   });
 
   // Fetch and parse crawl rules from robots.txt
-  const [robotsTxtResults, updateRobotsTxtResults] = useMotherHook<{robots: RowProps[]}>({
+  const [robotsTxtResults, updateRobotsTxtResults] = useMotherHook<{ robots: RowProps[] }>({
     jobId: 'robots-txt',
     updateLoadingJobs,
     addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
@@ -507,7 +509,7 @@ const Results = (props: { address?: string } ): JSX.Element => {
     jobId: 'whois',
     updateLoadingJobs,
     addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
-    fetchRequest: () => fetch(`https://api.whoapi.com/?domain=${address}&r=whois&apikey=${keys.whoApi}`)
+    fetchRequest: () => fetch(`${api}/whois?url=${address}`)
       .then(res => parseJson(res))
       .then(res => applyWhoIsResults(res)),
   });
@@ -550,13 +552,13 @@ const Results = (props: { address?: string } ): JSX.Element => {
     updateLoadingJobs,
     addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
     fetchRequest: () => fetch(`${api}/features?url=${address}`)
-    .then(res => parseJson(res))
-    .then(res => {
-      if (res.Errors && res.Errors.length > 0) {
-        return { error: `No data returned, because ${res.Errors[0].Message || 'API lookup failed'}` };
-      }
-      return res;
-    }),
+      .then(res => parseJson(res))
+      .then(res => {
+        if (res.Errors && res.Errors.length > 0) {
+          return { error: `No data returned, because ${res.Errors[0].Message || 'API lookup failed'}` };
+        }
+        return res;
+      }),
   });
 
   /* Cancel remaining jobs after  10 second timeout */
@@ -848,8 +850,8 @@ const Results = (props: { address?: string } ): JSX.Element => {
 
   const makeActionButtons = (title: string, refresh: () => void, showInfo: (id: string) => void): ReactNode => {
     const actions = [
-      { label: `Info about ${title}`, onClick: showInfo, icon: 'ⓘ'},
-      { label: `Re-fetch ${title} data`, onClick: refresh, icon: '↻'},
+      { label: `Info about ${title}`, onClick: showInfo, icon: 'ⓘ' },
+      { label: `Re-fetch ${title} data`, onClick: refresh, icon: '↻' },
     ];
     return (
       <ActionButtons actions={actions} />
@@ -865,52 +867,52 @@ const Results = (props: { address?: string } ): JSX.Element => {
     setModalContent(content);
     setModalOpen(true);
   };
-  
+
   return (
     <ResultsOuter>
       <Nav>
-      { address && 
-        <Heading color={colors.textColor} size="medium">
-          { addressType === 'url' && <a target="_blank" rel="noreferrer" href={address}><img width="32px" src={`https://icon.horse/icon/${makeSiteName(address)}`} alt="" /></a> }
-          {makeSiteName(address)}
-        </Heading>
+        {address &&
+          <Heading color={colors.textColor} size="medium">
+            {addressType === 'url' && <a target="_blank" rel="noreferrer" href={address}><img width="32px" src={`https://icon.horse/icon/${makeSiteName(address)}`} alt="" /></a>}
+            {makeSiteName(address)}
+          </Heading>
         }
       </Nav>
       <ProgressBar loadStatus={loadingJobs} showModal={showErrorModal} showJobDocs={showInfo} />
       {/* { address?.includes(window?.location?.hostname || 'web-check.xyz') && <SelfScanMsg />} */}
       <Loader show={loadingJobs.filter((job: LoadingJob) => job.state !== 'loading').length < 5} />
-      <FilterButtons>{ showFilters ? <>
+      <FilterButtons>{showFilters ? <>
         <div className="one-half">
-        <span className="group-label">Filter by</span>
-        {['server', 'client', 'meta'].map((tag: string) => (
-          <button
-            key={tag}
-            className={tags.includes(tag) ? 'selected' : ''}
-            onClick={() => updateTags(tag)}>
+          <span className="group-label">Filter by</span>
+          {['server', 'client', 'meta'].map((tag: string) => (
+            <button
+              key={tag}
+              className={tags.includes(tag) ? 'selected' : ''}
+              onClick={() => updateTags(tag)}>
               {tag}
-          </button>
-        ))}
-        {(tags.length > 0 || searchTerm.length > 0) && <span onClick={clearFilters} className="clear">Clear Filters</span> }
+            </button>
+          ))}
+          {(tags.length > 0 || searchTerm.length > 0) && <span onClick={clearFilters} className="clear">Clear Filters</span>}
         </div>
         <div className="one-half">
-        <span className="group-label">Search</span>
-        <input 
-          type="text" 
-          placeholder="Filter Results" 
-          value={searchTerm} 
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-        <span className="toggle-filters" onClick={() => setShowFilters(false)}>Hide</span>
+          <span className="group-label">Search</span>
+          <input
+            type="text"
+            placeholder="Filter Results"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <span className="toggle-filters" onClick={() => setShowFilters(false)}>Hide</span>
         </div>
-        </> : (
-          <div className="control-options">
-            <span className="toggle-filters" onClick={() => setShowFilters(true)}>Show Filters</span>
-            <a href="#view-download-raw-data"><span className="toggle-filters">Export Data</span></a>
-            <a href="/about"><span className="toggle-filters">Learn about the Results</span></a>
-            <a href="/about#additional-resources"><span className="toggle-filters">More tools</span></a>
-            <a target="_blank" rel="noreferrer" href="https://github.com/lissy93/web-check"><span className="toggle-filters">View GitHub</span></a>
-          </div>
-      ) }
+      </> : (
+        <div className="control-options">
+          <span className="toggle-filters" onClick={() => setShowFilters(true)}>Show Filters</span>
+          <a href="#view-download-raw-data"><span className="toggle-filters">Export Data</span></a>
+          <a href="/about"><span className="toggle-filters">Learn about the Results</span></a>
+          <a href="/about#additional-resources"><span className="toggle-filters">More tools</span></a>
+          <a target="_blank" rel="noreferrer" href="https://github.com/lissy93/web-check"><span className="toggle-filters">View GitHub</span></a>
+        </div>
+      )}
       </FilterButtons>
       <ResultsContent>
         <Masonry
@@ -919,27 +921,28 @@ const Results = (props: { address?: string } ): JSX.Element => {
           columnClassName="masonry-grid-col">
           {
             resultCardData
-            .map(({ id, title, result, tags, refresh, Component }, index: number) => {
-              const show = (tags.length === 0 || tags.some(tag => tags.includes(tag)))
-              && title.toLowerCase().includes(searchTerm.toLowerCase())
-              && (result && !result.error);
-              return show ? (
-                <ErrorBoundary title={title} key={`eb-${index}`}>
-                  <Component
-                    key={`${title}-${index}`}
-                    data={{...result}}
-                    title={title}
-                    actionButtons={refresh ? makeActionButtons(title, refresh, () => showInfo(id)) : undefined}
-                  />
-                </ErrorBoundary>
-            ) : null})
+              .map(({ id, title, result, tags, refresh, Component }, index: number) => {
+                const show = (tags.length === 0 || tags.some(tag => tags.includes(tag)))
+                  && title.toLowerCase().includes(searchTerm.toLowerCase())
+                  && (result && !result.error);
+                return show ? (
+                  <ErrorBoundary title={title} key={`eb-${index}`}>
+                    <Component
+                      key={`${title}-${index}`}
+                      data={{ ...result }}
+                      title={title}
+                      actionButtons={refresh ? makeActionButtons(title, refresh, () => showInfo(id)) : undefined}
+                    />
+                  </ErrorBoundary>
+                ) : null
+              })
           }
-          </Masonry>
+        </Masonry>
       </ResultsContent>
       <ViewRaw everything={resultCardData} />
       <AdditionalResources url={address} />
       <Footer />
-      <Modal isOpen={modalOpen} closeModal={()=> setModalOpen(false)}>{modalContent}</Modal>
+      <Modal isOpen={modalOpen} closeModal={() => setModalOpen(false)}>{modalContent}</Modal>
       <ToastContainer limit={3} draggablePercent={60} autoClose={2500} theme="dark" position="bottom-right" />
     </ResultsOuter>
   );
