@@ -23,18 +23,12 @@ const StyledButton = styled.button<ButtonProps>`
   cursor: pointer;
   border: none;
   border-radius: 0.25rem;
-  font-family: PTMono;
-  box-sizing: border-box; 
-  width: -moz-available;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  box-shadow: 3px 3px 0px ${colors.fgShadowColor};
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
   &:hover {
-    box-shadow: 5px 5px 0px ${colors.fgShadowColor};
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
   }
   &:active {
-    box-shadow: -3px -3px 0px ${colors.fgShadowColor};
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   }
   ${props => applySize(props.size)};
   ${(props) => props.bgColor ?
@@ -71,15 +65,15 @@ const Button = (props: ButtonProps): JSX.Element => {
   const { children, size, bgColor, fgColor, onClick, styles, title, loadState, type } = props;
   return (
     <StyledButton
-      onClick={onClick || (() => null) }
+      onClick={onClick || (() => null)}
       size={size}
       bgColor={bgColor}
       fgColor={fgColor}
       styles={styles}
       title={title?.toString()}
       type={type || 'button'}
-      >
-      { loadState && <Loader loadState={loadState} /> }
+    >
+      {loadState && <Loader loadState={loadState} />}
       {children}
     </StyledButton>
   );

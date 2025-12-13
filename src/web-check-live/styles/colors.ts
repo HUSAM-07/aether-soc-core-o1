@@ -1,23 +1,23 @@
 
 const colors = {
-  primary: '#c1fb41',
-  primaryLighter: '#cff97a',
-  textColor: '#ffffff',
-  textColorSecondary: '#a4b1cd',
-  background: '#141517',
-  backgroundDarker: '#000000',
-  backgroundLighter: '#242525',
-  bgShadowColor: '#101010',
-  fgShadowColor: '#3f550e',
-  primaryTransparent: '#9fef0012',
+  primary: 'var(--primary)',
+  primaryLighter: 'var(--primary-foreground)',
+  textColor: 'var(--foreground)',
+  textColorSecondary: 'var(--muted-foreground)',
+  background: 'var(--background)',
+  backgroundDarker: 'var(--background)',
+  backgroundLighter: 'var(--card)',
+  bgShadowColor: 'var(--border)',
+  fgShadowColor: 'var(--ring)',
+  primaryTransparent: 'oklch(0.205 0 0 / 0.2)',
 
   // Action Colors
   info: '#04e4f4',
   success: '#20e253',
   warning: '#f6f000',
   error: '#fca016',
-  danger: '#f80363',
-  neutral: '#272f4d',
+  danger: 'var(--destructive)',
+  neutral: 'var(--secondary)',
 };
 
 export default colors;

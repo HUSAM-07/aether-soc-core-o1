@@ -1,0 +1,1 @@
+run './run_api.sh' and './run_frontend.sh'

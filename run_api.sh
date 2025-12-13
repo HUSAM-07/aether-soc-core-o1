@@ -1,5 +1,7 @@
 #!/bin/bash
 
+export PATH=$PATH:/usr/local/go/bin
+
 # Check if go is installed
 if ! command -v go &> /dev/null; then
     echo "Error: 'go' command not found."

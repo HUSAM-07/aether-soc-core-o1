@@ -19,7 +19,7 @@ export const StyledRow = styled.div`
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  padding: 0.25rem;
+  padding: 0.5rem;
   &li { border-bottom: 1px dashed ${colors.primaryTransparent} !important; }
   &:not(:last-child) { border-bottom: 1px solid ${colors.primaryTransparent}; }
   span.lbl { font-weight: bold; }
@@ -145,17 +145,17 @@ export const ExpandableRow = (props: RowProps) => {
         <span className="lbl" title={title?.toString()}>{lbl}</span>
         <span className="val" title={val?.toString()}>{val.toString()}</span>
       </StyledRow>
-      { rowList &&
+      {rowList &&
         <SubRowList>
-          { rowList?.map((row: RowProps, index: number) => {
+          {rowList?.map((row: RowProps, index: number) => {
             return (
               <StyledRow as="li" key={`${row.lbl}-${index}`}>
                 <span className="lbl" title={row.title?.toString()}>{row.lbl}</span>
                 <span className="val" title={row.val?.toString()} onClick={() => copyToClipboard(row.val)}>
                   {formatValue(row.val)}
                 </span>
-                { row.plaintext && <PlainText>{row.plaintext}</PlainText> }
-                { row.listResults && (<List>
+                {row.plaintext && <PlainText>{row.plaintext}</PlainText>}
+                {row.listResults && (<List>
                   {row.listResults.map((listItem: string, listIndex: number) => (
                     <li key={listItem}>{snip(listItem)}</li>
                   ))}
@@ -172,35 +172,36 @@ export const ExpandableRow = (props: RowProps) => {
 export const ListRow = (props: { list: string[], title: string }) => {
   const { list, title } = props;
   return (
-  <>
-    <Heading as="h4" size="small" align="left" color={colors.primary}>{title}</Heading>
-    { list.map((entry: string, index: number) => {
-      return (
-      <Row lbl="" val="" key={`${entry}-${title.toLocaleLowerCase()}-${index}`}>
-        <span>{ entry }</span>
-      </Row>
+    <>
+      <Heading as="h4" size="small" align="left" color={colors.primary}>{title}</Heading>
+      {list.map((entry: string, index: number) => {
+        return (
+          <Row lbl="" val="" key={`${entry}-${title.toLocaleLowerCase()}-${index}`}>
+            <span>{entry}</span>
+          </Row>
+        )
+      }
       )}
-    )}
-  </>
-);
+    </>
+  );
 }
 
 const Row = (props: RowProps) => {
   const { lbl, val, title, plaintext, listResults, children } = props;
   if (children) return <StyledRow key={`${lbl}-${val}`}>{children}</StyledRow>;
   return (
-  <StyledRow key={`${lbl}-${val}`}>
-    { lbl && <span className="lbl" title={title?.toString()}>{lbl}</span> }
-    <span className="val" title={val} onClick={() => copyToClipboard(val)}>
-      {formatValue(val)}
-    </span>
-    { plaintext && <PlainText>{plaintext}</PlainText> }
-    { listResults && (<List>
-      {listResults.map((listItem: string, listIndex: number) => (
-        <li key={listIndex} title={listItem}>{snip(listItem)}</li>
-      ))}
-    </List>)}
-  </StyledRow>
+    <StyledRow key={`${lbl}-${val}`}>
+      {lbl && <span className="lbl" title={title?.toString()}>{lbl}</span>}
+      <span className="val" title={val} onClick={() => copyToClipboard(val)}>
+        {formatValue(val)}
+      </span>
+      {plaintext && <PlainText>{plaintext}</PlainText>}
+      {listResults && (<List>
+        {listResults.map((listItem: string, listIndex: number) => (
+          <li key={listIndex} title={listItem}>{snip(listItem)}</li>
+        ))}
+      </List>)}
+    </StyledRow>
   );
 };
 

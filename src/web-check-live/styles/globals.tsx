@@ -3,18 +3,21 @@ import { Global, css } from '@emotion/react';
 const GlobalStyles = () => (
   <Global
     styles={css`
-    @font-face {
-      font-family: PTMono;
-      font-style: normal;
-      font-weight: 400;
-      src: url('/fonts/PTMono.ttf') format('ttf');
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
     }
-    body, div, a, p, span, ul, li, small, h1, h2, h3, h4, button, section {
-      font-family: PTMono;
-      color: #fff;
+    a {
+      text-decoration: none;
+      color: inherit;
     }
-    #fancy-background p span {
-      color: transparent;
+    ul {
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      list-style: none;
     }
     `}
   />
