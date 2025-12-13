@@ -46,16 +46,11 @@ const Footer = (props: { isFixed?: boolean }): JSX.Element => {
   const authorUrl = 'https://aliciasykes.com';
   const githubUrl = 'https://github.com/lissy93/web-check';
   return (
-  <StyledFooter style={props.isFixed ? {position: 'fixed'} : {}}>
-    <span>
-      View source at <ALink href={githubUrl}>github.com/lissy93/web-check</ALink>
-    </span>
-    <span>
-      <Link to="/about">Web-Check</Link> is
-      licensed under <ALink href={licenseUrl}>MIT</ALink> -
-      © <ALink href={authorUrl}>Alicia Sykes</ALink> 2023
-    </span>
-  </StyledFooter>
+    <StyledFooter style={props.isFixed ? { position: 'fixed' } : {}}>
+      <span>
+        &copy; {new Date().getFullYear()} Aether-soc-o1
+      </span>
+    </StyledFooter>
   );
 }
 

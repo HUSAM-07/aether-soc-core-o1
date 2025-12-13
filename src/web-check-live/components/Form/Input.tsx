@@ -34,8 +34,7 @@ const StyledInput = styled.input<StyledInputTypes>`
   color: ${colors.textColor};
   border: none;
   border-radius: 0.25rem;
-  font-family: PTMono;
-  box-shadow: 3px 3px 0px ${colors.backgroundDarker};
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   &:focus {
     outline: 1px solid ${colors.primary}
   }
@@ -55,19 +54,19 @@ const Input = (inputProps: Props): JSX.Element => {
   const { id, value, label, placeholder, name, disabled, size, orientation, handleChange, handleKeyDown } = inputProps;
 
   return (
-  <InputContainer orientation={orientation}>
-    { label && <StyledLabel htmlFor={id} inputSize={size}>{ label }</StyledLabel> }
-    <StyledInput
-      id={id}
-      value={value}
-      placeholder={placeholder}
-      name={name}
-      disabled={disabled}
-      onChange={handleChange}
-      inputSize={size}
-      onKeyDown={handleKeyDown || (() => {})}
-    />
-  </InputContainer>
+    <InputContainer orientation={orientation}>
+      {label && <StyledLabel htmlFor={id} inputSize={size}>{label}</StyledLabel>}
+      <StyledInput
+        id={id}
+        value={value}
+        placeholder={placeholder}
+        name={name}
+        disabled={disabled}
+        onChange={handleChange}
+        inputSize={size}
+        onKeyDown={handleKeyDown || (() => { })}
+      />
+    </InputContainer>
   );
 };
 

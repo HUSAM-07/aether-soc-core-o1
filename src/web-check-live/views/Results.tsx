@@ -96,6 +96,7 @@ const FilterButtons = styled.div`
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
+  padding: 1rem 0;
   .one-half {
     display: flex;
     flex-wrap: wrap;
@@ -105,37 +106,43 @@ const FilterButtons = styled.div`
   button, input, .toggle-filters {
     background: ${colors.backgroundLighter};
     color: ${colors.textColor};
-    border: none;
-    border-radius: 4px;
-    font-family: 'PTMono';
-    padding: 0.25rem 0.5rem;
-    border: 1px solid transparent;
+    border: 1px solid ${colors.primaryTransparent};
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    padding: 0.5rem 1rem;
     transition: all 0.2s ease-in-out;
+    backdrop-filter: blur(5px);
   }
   button, .toggle-filters {
     cursor: pointer;
     text-transform: capitalize;
-    box-shadow: 2px 2px 0px ${colors.bgShadowColor};
-    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     &:hover {
-      box-shadow: 4px 4px 0px ${colors.bgShadowColor};
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      border-color: ${colors.primary};
       color: ${colors.primary};
+      transform: translateY(-1px);
     }
     &.selected {
       border: 1px solid ${colors.primary};
       color: ${colors.primary};
+      background: ${colors.primaryTransparent};
     }
   }
   input:focus {
     border: 1px solid ${colors.primary};
     outline: none;
+    box-shadow: 0 0 0 2px ${colors.primaryTransparent};
   }
   .clear {
-    color: ${colors.textColor};
+    color: ${colors.textColorSecondary};
     text-decoration: underline;
     cursor: pointer;
     font-size: 0.8rem;
     opacity: 0.8;
+    &:hover {
+      color: ${colors.primary};
+    }
   }
   .toggle-filters  {
     font-size: 0.8rem;
